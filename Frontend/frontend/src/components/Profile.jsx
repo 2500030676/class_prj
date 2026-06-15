@@ -1,12 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import './Profile.css';
-import ProgressBar from './ProgressBar';
 import { apibaseurl, callApi, imgurl } from '../lib';
 
 const Profile = ({logout}) => {
     const [data, setData] = useState(null);
     const [token, setToken] = useState("");
-    const [isProgress, setIsProgress] = useState("");
 
     useEffect(()=>{
         const storedtoken = localStorage.getItem("token");
@@ -14,13 +12,12 @@ const Profile = ({logout}) => {
             return logout();
             
         setToken(storedtoken);
-        setIsProgress(true);
         callApi("GET", apibaseurl + "/authservice/profile", null, null, loadData, storedtoken);
+        
     },[]);
 
     function loadData(res){
         setData(res);
-        setIsProgress(false);
     }
     
     if(!data) return ("");
@@ -54,8 +51,6 @@ const Profile = ({logout}) => {
                     </div>
                 </div>
             </div>
-
-            <ProgressBar isProgress={isProgress}/>
         </div>
     );
 }

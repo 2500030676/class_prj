@@ -25,13 +25,22 @@ const Home = () => {
         }
     }, []);
 
-    function loadUinfo(res){
-        setIsProgress(false);
-        if(res.code != 200)
-            return;
-        setFullname(res.fullname);
-        setMenuList(Array.isArray(res.menuList) ? res.menuList : []);
+   function loadUinfo(res){
+    setIsProgress(false);
+    if(res.code != 200){
+        alert("Failed to load user info: " + res.message); // ← add this
+        return;
     }
+    setFullname(res.fullname);
+    setMenuList(Array.isArray(res.menuList) ? res.menuList : []);
+}
+    /* function loadUinfo(res){
+    setIsProgress(false);
+    if(res.code != 200)
+        return;  // ← silently returns, menuList stays []
+    setFullname(res.fullname);
+    setMenuList(Array.isArray(res.menuList) ? res.menuList : []);
+}*/
 
     function logout(){
         localStorage.clear();

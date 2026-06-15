@@ -4,7 +4,9 @@ dotenv.config();
 let db;
 export async function connectDB() {
     if (!db) {
-        db = await mongoose.connect(process.env.DBURL, {});
+        db = await mongoose.connect(process.env.DBURL, {
+            dbName: process.env.DB_NAME
+        });
     }
 
     return db;
